@@ -147,6 +147,7 @@
       '<div>Ratings are based on publicly available evidence and are not an audit of any organization. ' +
       'Website check ' + esc(f.tls) + ' · ratings reviewed ' + esc(f.ratings) + '. ' +
       '<a href="#methodology" data-view="methodology">How we rate</a></div>' +
+      window.legalLinks() +
       '</div></footer>';
   }
 

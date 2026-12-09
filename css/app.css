@@ -539,6 +539,31 @@ p.drawer-summary { font-size: 14px; line-height: 22px; color: var(--fg-2); margi
 .lp-foot strong { color: #fff; }
 .lp-foot a { color: #fff; }
 
+/* ---- Site policy links (landing footer and every dashboard view) ---------- */
+.legal { display: flex; flex-wrap: wrap; margin-left: -12px; }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 12px;
+  font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lp-foot .legal a { color: #fff; text-decoration-color: rgba(255,255,255,0.45); }
+.app-foot { max-width: 1240px; margin: 0 auto; padding: 8px 28px 24px; border-top: 1px solid var(--line-1); }
+.app-foot .legal a { color: var(--fg-1); text-decoration-color: var(--line-2, #C9CFD6); }
+.legal a:hover { text-decoration-color: currentColor; }
+/* Long registers can run past what the browser prints, so on paper the links sit under the page title instead. */
+.print-legal { display: none; }
+@media print {
+  .print-legal { display: block; padding: 0 28px 8px; }
+  .app-foot { display: none; }
+  .legal { margin-left: 0; }
+  .legal a { min-height: 0; padding: 0 12px 0 0; color: #000 !important; }
+  .legal a::after { content: " (" attr(data-print) ")"; font-weight: 400; }
+  .lp-foot { background: #fff; color: #333; }
+  /* The dashboard scrolls inside a fixed-height shell on screen; on paper it flows, so every view prints in full. */
+  html, body { height: auto; }
+  .app { display: block; height: auto; overflow: visible; }
+  .sidebar, .nav-backdrop, .nav-toggle, .search-wrap { display: none !important; }
+  .main-col { display: block; }
+  .main-scroll { overflow: visible; }
+}
+
 @media (max-width: 1100px) {
   .lp-links { display: none; }  /* the CTA + explore cards carry navigation on narrow screens */
   .lp-top-inner { justify-content: space-between; }
