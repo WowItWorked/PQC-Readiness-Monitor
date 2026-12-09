@@ -192,6 +192,13 @@
     };
   }
 
+  // Links to the site-wide Terms and Privacy pages, one level up at the domain root.
+  window.legalLinks = function () {
+    return '<nav class="legal" aria-label="Site policies">' +
+      '<a href="../terms.html" data-print="emergingtechrisk.com/terms.html">Terms</a>' +
+      '<a href="../privacy.html" data-print="emergingtechrisk.com/privacy.html">Privacy</a></nav>';
+  };
+
   var BANNER_KEY = "pqc-banner-dismissed";
   function bannerDismissed() { try { return localStorage.getItem(BANNER_KEY) === "1"; } catch (e) { return false; } }
   function prototypeBanner() {

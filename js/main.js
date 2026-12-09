@@ -114,6 +114,7 @@
       '<div class="search-wrap">' + icon("search", 17) +
       '<input class="search-input" id="global-search" type="search" aria-label="Search institutions and third parties" placeholder="Search institutions…"></div>' +
       '</header>' +
+      '<div class="print-legal">' + window.legalLinks() + '</div>' +
       prototypeBanner() +
       '<main class="main-scroll" id="main"></main>' +
       '</div>' +
@@ -174,6 +175,7 @@
       case "trends": main.innerHTML = renderTrends(state.trends); break;
       case "methodology": main.innerHTML = renderMethodology(); break;
     }
+    main.insertAdjacentHTML("beforeend", '<footer class="app-foot">' + window.legalLinks() + '</footer>');
     main.scrollTop = 0;
   }
 
