@@ -7,7 +7,7 @@
    The live feeds in feeds.js extend each section on every page load. */
 
 window.PQC_NEWS = {
-  asOf: "December 11, 2026",
+  asOf: "December 12, 2026",
   // Last curated research pass (update when ratings / intelligence are reviewed).
   ratingsReviewed: "June 2026",
   intelReviewed: "December 2026",
